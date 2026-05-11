@@ -13,10 +13,11 @@ public class LoginPage extends BasePage {
         super(driver);
     }
 
-    public void login(String user, String password) {
-        type(usernameInput, user);
+    public InventoryPage login(String user, String password) {
+        waitForElement(usernameInput).sendKeys(user);
         type(passwordInput, password);
         click(loginButton);
+        return new InventoryPage(driver);
     }
 
     public String getErrorMessage() {
