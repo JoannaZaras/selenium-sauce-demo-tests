@@ -6,15 +6,29 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class CartPage extends BasePage {
     private final By checkoutButton = By.id("checkout");
+    private final By inventoryItemName = By.id("inventory_item_name");
 
     public CartPage(WebDriver driver) {
         super(driver);
-        // Czekamy aż URL będzie zawierał "cart.html" zanim cokolwiek zrobimy
         wait.until(ExpectedConditions.urlContains("cart.html"));
     }
 
-    public CheckoutPage clickCheckout() {
+    public CheckoutInformationPage goToCheckout() {
         click(checkoutButton);
-        return new CheckoutPage(driver);
+        return new CheckoutInformationPage(driver);
+    }
+
+    public boolean isProductDisplayed(String productName) {
+        By product = By.xpath("//div[@class='inventory_item_name' and text()='" + productName + "']");
+        return !driver.findElements(product).isEmpty();
+    }
+
+    public CartPage removeProduct(String productName) {
+        By removeButton = By.xpath(
+                "//div[@class='cart_item'][.//div[text()='" + productName + "']]//button[contains(@id,'remove')]"
+        );
+
+        click(removeButton);
+        return this;
     }
 }

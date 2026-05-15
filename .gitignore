@@ -6,10 +6,12 @@ target/
 
 ### IntelliJ IDEA ###
 .idea/
+.idea/misc.xml
 .idea/modules.xml
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/libraries/
+.idea/selenide-saucedemo-tests.iml
 *.iws
 *.iml
 *.ipr

@@ -6,6 +6,9 @@ import org.openqa.selenium.WebDriver;
 public class InventoryPage extends BasePage {
     private final By title = By.className("title");
     private final By cartButton = By.className("shopping_cart_link");
+    private final By productsTitle = By.className("title");
+    private final By cartBadgeText = By.className("shopping_cart_badge");
+    private final By shoppingCartLink = By.className("shopping_cart_link");
 
     public InventoryPage(WebDriver driver) {
         super(driver);
@@ -15,25 +18,33 @@ public class InventoryPage extends BasePage {
         return waitForElement(title).getText();
     }
 
-    public InventoryPage addToCart(String productName) {
+    public InventoryPage addProductToCart(String productName) {
         click(getAddToCartButton(productName));
         return this; // Zwracamy tę samą stronę, by móc dodawać dalej
     }
 
-    public CartPage goToCart() {
+    public CartPage openCart() {
         click(cartButton);
         return new CartPage(driver);
     }
 
-//    // InventoryPage.java
-//    public CartPage goToCart() {
-//        WebElement element = driver.findElement(cartButton);
-//        ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
-//        return new CartPage(driver);
-//    }
-//
-    // Lokator dynamiczny - bardzo ważna umiejętność!
+    public boolean isProductsPageDisplayed() {
+        return driver.findElement(productsTitle).isDisplayed();
+    }
+
     private By getAddToCartButton(String productName) {
         return By.xpath("//div[text()='" + productName + "']/ancestor::div[@class='inventory_item']//button");
+    }
+
+    public String getCartBadgeText() {
+        return waitForElement(cartBadgeText).getText();
+    }
+
+    public void removeProductFromCart(String productName) {
+      // driver.findElement().click();
+    }
+
+    public boolean isCartBadgeNotDisplayed() {
+       return  driver.findElement(shoppingCartLink).getText().isEmpty();
     }
 }

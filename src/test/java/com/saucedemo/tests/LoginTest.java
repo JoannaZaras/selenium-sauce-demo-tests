@@ -1,48 +1,39 @@
 package com.saucedemo.tests;
 
-import com.saucedemo.pages.CheckoutPage;
 import com.saucedemo.pages.InventoryPage;
 import com.saucedemo.pages.LoginPage;
 import com.saucedemo.utils.ConfigReader;
-import net.datafaker.Faker;
 import org.junit.jupiter.api.Test;
-import static org.assertj.core.api.Assertions.assertThat;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
-public class LoginTest extends BaseTest {
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-    @Test
-    public void shouldLoginSuccessfully() {
-        // Arrange
-        // Act
-        loginPage.login(ConfigReader.getProperty("standard_user"), ConfigReader.getProperty("password"));
-        InventoryPage inventoryPage = new InventoryPage(driver);
-
-        // Assert
-        assertThat(inventoryPage.getTitle()).isEqualTo("Products");
-    }
-
+class LoginTest extends BaseTest {
 
     @Test
-    public void shouldShowErrorMessageOnInvalidLogin() {
+    void shouldLoginSuccessfullyWithStandardUser() {
         LoginPage loginPage = new LoginPage(driver);
 
-        loginPage.login("locked_out_user", "secret_sauce");
+        InventoryPage inventoryPage = loginPage.login(
+                ConfigReader.getProperty("standard_user"),
+                ConfigReader.getProperty("password")
+        );
 
-        String error = loginPage.getErrorMessage();
-        assertThat(error).contains("Sorry, this user has been locked out");
+        assertTrue(inventoryPage.isProductsPageDisplayed());
     }
 
-    @Test
-    public void shouldPurchaseBackpackSuccessfully() {
-        Faker faker = new Faker();
+    @ParameterizedTest(name = "Should not login with user: {0}")
+    @CsvSource({
+            "locked_out_user, secret_sauce, Sorry, this user has been locked out",
+            "standard_user, wrong_password, Username and password do not match",
+            "wrong_user, secret_sauce, Username and password do not match"
+    })
+    void shouldShowErrorForInvalidLogin(String username, String password, String expectedErrorMessage) {
+        LoginPage loginPage = new LoginPage(driver);
 
-        var checkoutPage = loginPage.login(ConfigReader.getProperty("standard_user"), ConfigReader.getProperty("password"))
-                .addToCart("Sauce Labs Backpack")
-                .goToCart()
-                .clickCheckout()
-                .fillInformation(faker.name().firstName(), faker.name().lastName(), faker.address().zipCode())
-                .finishOrder();
+        loginPage.login(username, password);
 
-        assertThat(checkoutPage.getConfirmationMessage()).isEqualTo("Thank you for your order!");
+        assertTrue(loginPage.getErrorMessage().contains(expectedErrorMessage));
     }
 }
