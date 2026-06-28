@@ -40,9 +40,6 @@ public class InventoryPage extends BasePage {
         return waitForElement(cartBadgeText).getText();
     }
 
-    public void removeProductFromCart(String productName) {
-      // driver.findElement().click();
-    }
 
     public boolean isCartBadgeNotDisplayed() {
        return  driver.findElement(shoppingCartLink).getText().isEmpty();

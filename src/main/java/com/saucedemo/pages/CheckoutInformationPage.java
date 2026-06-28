@@ -4,7 +4,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
 public class CheckoutInformationPage extends BasePage{
-    private WebDriver driver;
     private final By firstNameInput = By.id("first-name");
     private final By lastNameInput = By.id("last-name");
     private final By postalCodeInput = By.id("postal-code");
@@ -13,7 +12,6 @@ public class CheckoutInformationPage extends BasePage{
 
     public CheckoutInformationPage(WebDriver driver) {
         super(driver);
-        this.driver = driver;
     }
 
 
@@ -25,8 +23,4 @@ public class CheckoutInformationPage extends BasePage{
         return new CheckoutOverviewPage(driver);
     }
 
-//    public CheckoutOverviewPage continueCheckout() {
-//        click(continueButton);
-//        return new CheckoutOverviewPage(driver);
-//    }
 }

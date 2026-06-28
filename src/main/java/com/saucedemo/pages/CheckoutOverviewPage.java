@@ -10,7 +10,6 @@ public class CheckoutOverviewPage extends BasePage {
 
     public CheckoutOverviewPage(WebDriver driver) {
         super(driver);
-        this.driver = driver;
     }
 
     public CheckoutCompletePage finishOrder() {

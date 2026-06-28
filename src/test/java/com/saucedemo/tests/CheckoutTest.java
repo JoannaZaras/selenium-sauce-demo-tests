@@ -32,4 +32,3 @@ class CheckoutTest extends BaseTest {
                 .isEqualTo("Thank you for your order!");
     }
 }
-//https://www.saucedemo.com/checkout-step-two.html
